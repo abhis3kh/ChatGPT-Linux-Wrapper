@@ -1,0 +1,44 @@
+{
+  "name": "chatgpt-linux-wrapper",
+  "version": "0.1.0",
+  "description": "Minimal Linux desktop wrapper for ChatGPT",
+  "author": "Swarg",
+  "homepage": "https://chatgpt.com/",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:no-sandbox": "electron --no-sandbox .",
+    "dev": "electron .",
+    "package": "electron-builder --linux"
+  },
+  "build": {
+    "appId": "com.swarg.chatgptwrapper",
+    "productName": "ChatGPT",
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "build/icon.svg",
+      "category": "Utility",
+      "maintainer": "Swarg",
+      "executableName": "chatgpt",
+      "desktop": {
+        "entry": {
+          "Name": "ChatGPT",
+          "Comment": "Desktop wrapper for ChatGPT",
+          "StartupWMClass": "ChatGPT"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "electron": "^37.0.0",
+    "electron-builder": "^26.0.12"
+  }
+}
